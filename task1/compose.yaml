@@ -3,27 +3,4 @@ services:
     image: flask-multistage:v0
     ports:
       - "5000:5000"
-    networks:
-      - multistage-network
-    depends_on:
-      mysql:
-        condition: service_healthy
 
-  mysql:
-    image: mysql:latest
-    environment:
-      MYSQL_ROOT_PASSWORD: password1
-      MYSQL_DATABASE: company_db
-    networks:
-      - multistage-network
-    volumes:
-      - ./init.sql:/docker-entrypoint-initdb.d/init.sql/:z
-    healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p$$MYSQL_ROOT_PASSWORD"]
-      interval: 5s
-      timeout: 5s
-      retries: 10
-      start_period: 10s
-
-networks:
-  multistage-network:
