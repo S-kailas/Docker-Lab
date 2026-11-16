@@ -5,6 +5,10 @@ services:
       - "5000:5000"
     networks:
       - flask-network
+    depends_on:
+      db:
+        condition: service_healthy
+
   db:
     image: postgres:14.25-alpine3.24
     networks:
@@ -15,6 +19,13 @@ services:
       POSTGRES_USER: root
       POSTGRES_PASSWORD: password1
       POSTGRES_DB: items_db
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U root -d items_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
 
 networks:
   flask-network:
