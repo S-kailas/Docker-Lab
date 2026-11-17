@@ -1,0 +1,51 @@
+[+] up 1/1
+ ✔ Container task3-web-server-1 Recreated                                                                                                                                                 0.1s
+Attaching to inventory-1, status-1, web-server-1
+inventory-1  | [2026-11-17 20:05:29 +0000] [1] [INFO] Starting gunicorn 27.0.1
+inventory-1  | [2026-11-17 20:05:29 +0000] [1] [INFO] Listening at: http://0.0.0.0:5000 (1)
+inventory-1  | [2026-11-17 20:05:29 +0000] [1] [INFO] Using worker: sync
+inventory-1  | [2026-11-17 20:05:29 +0000] [7] [INFO] Booting worker with pid: 7
+inventory-1  | [2026-11-17 20:05:29 +0000] [8] [INFO] Booting worker with pid: 8
+inventory-1  | [2026-11-17 20:05:29 +0000] [1] [INFO] Control socket listening at /root/.gunicorn/gunicorn.ctl
+status-1     | [2026-11-17 20:05:29 +0000] [1] [INFO] Starting gunicorn 27.0.1
+status-1     | [2026-11-17 20:05:29 +0000] [1] [INFO] Listening at: http://0.0.0.0:8000 (1)
+status-1     | [2026-11-17 20:05:29 +0000] [1] [INFO] Using worker: sync
+status-1     | [2026-11-17 20:05:29 +0000] [7] [INFO] Booting worker with pid: 7
+web-server-1  | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+web-server-1  | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+web-server-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+web-server-1  | 10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf
+web-server-1  | 10-listen-on-ipv6-by-default.sh: info: /etc/nginx/conf.d/default.conf differs from the packaged version
+web-server-1  | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+web-server-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+web-server-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+web-server-1  | /docker-entrypoint.sh: Configuration complete; ready for start up
+web-server-1  | 2026/11/17 20:05:30 [notice] 1#1: using the "epoll" event method
+web-server-1  | 2026/11/17 20:05:30 [notice] 1#1: nginx/1.30.6
+web-server-1  | 2026/11/17 20:05:30 [notice] 1#1: built by gcc 15.2.0 (Alpine 15.2.0) 
+web-server-1  | 2026/11/17 20:05:30 [notice] 1#1: OS: Linux 7.3.3-200.fc44.x86_64
+web-server-1  | 2026/11/17 20:05:30 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1024:524288
+web-server-1  | 2026/11/17 20:05:30 [notice] 1#1: start worker processes
+web-server-1  | 2026/11/17 20:05:30 [notice] 1#1: start worker process 29
+web-server-1  | 2026/11/17 20:05:30 [notice] 1#1: start worker process 30
+web-server-1  | 2026/11/17 20:05:30 [notice] 1#1: start worker process 31
+web-server-1  | 2026/11/17 20:05:30 [notice] 1#1: start worker process 32
+web-server-1  | 2026/11/17 20:05:30 [notice] 1#1: start worker process 33
+web-server-1  | 2026/11/17 20:05:30 [notice] 1#1: start worker process 34
+web-server-1  | 2026/11/17 20:05:30 [notice] 1#1: start worker process 35
+web-server-1  | 2026/11/17 20:05:30 [notice] 1#1: start worker process 36
+web-server-1  | 2026/11/17 20:05:30 [notice] 1#1: start worker process 37
+web-server-1  | 2026/11/17 20:05:30 [notice] 1#1: start worker process 38
+web-server-1  | 2026/11/17 20:05:30 [notice] 1#1: start worker process 39
+web-server-1  | 2026/11/17 20:05:30 [notice] 1#1: start worker process 40
+status-1      | [2026-11-17 20:05:30 +0000] [8] [INFO] Booting worker with pid: 8
+status-1      | [2026-11-17 20:05:30 +0000] [1] [INFO] Control socket listening at /root/.gunicorn/gunicorn.ctl
+web-server-1  | 2026/11/17 20:05:44 [error] 29#29: *1 "/etc/nginx/html/index.html" is not found (2: No such file or directory), client: 172.20.0.1, server: localhost, request: "GET / HTTP/1.1", host: "localhost:2222"
+web-server-1  | 172.20.0.1 - - [17/Nov/2026:20:05:44 +0000] "GET / HTTP/1.1" 404 153 "-" "Mozilla/5.0 (X11; Linux x86_64; rv:160.0) Gecko/20100101 Firefox/160.0" "-"
+web-server-1  | 2026/11/17 20:05:44 [error] 29#29: *1 open() "/etc/nginx/html/favicon.ico" failed (2: No such file or directory), client: 172.20.0.1, server: localhost, request: "GET /favicon.ico HTTP/1.1", host: "localhost:2222", referrer: "http://localhost:2222/"
+web-server-1  | 172.20.0.1 - - [17/Nov/2026:20:05:44 +0000] "GET /favicon.ico HTTP/1.1" 404 153 "http://localhost:2222/" "Mozilla/5.0 (X11; Linux x86_64; rv:160.0) Gecko/20100101 Firefox/160.0" "-"
+web-server-1  | 172.20.0.1 - - [17/Nov/2026:20:05:51 +0000] "GET /status HTTP/1.1" 200 16 "-" "Mozilla/5.0 (X11; Linux x86_64; rv:160.0) Gecko/20100101 Firefox/160.0" "-"
+web-server-1  | 2026/11/17 20:05:51 [error] 30#30: *3 open() "/etc/nginx/html/favicon.ico" failed (2: No such file or directory), client: 172.20.0.1, server: localhost, request: "GET /favicon.ico HTTP/1.1", host: "localhost:2222", referrer: "http://localhost:2222/status"
+web-server-1  | 172.20.0.1 - - [17/Nov/2026:20:05:51 +0000] "GET /favicon.ico HTTP/1.1" 404 153 "http://localhost:2222/status" "Mozilla/5.0 (X11; Linux x86_64; rv:160.0) Gecko/20100101 Firefox/160.0" "-"
+web-server-1  | 172.20.0.1 - - [17/Nov/2026:20:06:16 +0000] "GET /inventory HTTP/1.1" 200 2786 "-" "Mozilla/5.0 (X11; Linux x86_64; rv:160.0) Gecko/20100101 Firefox/160.0" "-"
+

@@ -1,0 +1,25 @@
+services:
+  status:
+    image: flask-status:latest
+    networks:
+      - nginx-network
+
+  inventory:
+    image: flask-inventory:latest
+    networks:
+      - nginx-network
+
+  web-server:
+    image: nginx:stable-alpine3.24
+    networks:
+      - nginx-network
+    ports:
+      - "2222:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:z
+    depends_on:
+      - inventory
+      - status
+networks:
+  nginx-network:
+
