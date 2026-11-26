@@ -1,0 +1,8 @@
+ Thu 26 Nov - 23:06  ~/docker-exam/task4   origin ☊ main 1☀ 
+ @kailas  docker inspect 8192de83df45 >> dockerlog.txt 
+
+ Thu 26 Nov - 23:06  ~/docker-exam/task4   origin ☊ main 1☀ 
+ @kailas  cat dockerlog.txt| grep -i "oomkilled"
+            "OOMKilled": true,
+
+OOM successfully killed the container when the memory limit exceeded

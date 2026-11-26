@@ -1,0 +1,224 @@
+[
+    {
+        "Id": "8192de83df45664ad214e1037bac711f00256d348cdbaad45957dee02ec13400",
+        "Created": "2026-11-26T17:17:26.428537899Z",
+        "Path": "python3",
+        "Args": [
+            "app.py"
+        ],
+        "State": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": true,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 137,
+            "Error": "",
+            "StartedAt": "2026-11-26T17:17:27.095137018Z",
+            "FinishedAt": "2026-11-26T17:17:27.48294969Z"
+        },
+        "Image": "sha256:23eea3f452333c22b0619c494d4ed0a046fbc94f3b74a7b10036ebcfcec1192d",
+        "ResolvConfPath": "/var/lib/docker/containers/8192de83df45664ad214e1037bac711f00256d348cdbaad45957dee02ec13400/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/8192de83df45664ad214e1037bac711f00256d348cdbaad45957dee02ec13400/hostname",
+        "HostsPath": "/var/lib/docker/containers/8192de83df45664ad214e1037bac711f00256d348cdbaad45957dee02ec13400/hosts",
+        "LogPath": "/var/lib/docker/containers/8192de83df45664ad214e1037bac711f00256d348cdbaad45957dee02ec13400/8192de83df45664ad214e1037bac711f00256d348cdbaad45957dee02ec13400-json.log",
+        "Name": "/task4-app2-1",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "system_u:object_r:container_file_t:s0:c370,c679",
+        "ProcessLabel": "system_u:system_r:container_t:s0:c370,c679",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "task4_default",
+            "PortBindings": {
+                "5000/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "8001"
+                    }
+                ]
+            },
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": null,
+            "DnsSearch": null,
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 10485760,
+            "NanoCpus": 1000000000,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 20971520,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": 50,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "8192de83df45",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "ExposedPorts": {
+                "5000/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "PYTHON_VERSION=3.15.2",
+                "PYTHON_SHA256=8b5536d280142ecf6cdfe15d12a21ba1c65e300bbf7b28a8d0cdb849575797de"
+            ],
+            "Cmd": [
+                "python3",
+                "app.py"
+            ],
+            "Image": "flask-load:latest",
+            "Volumes": null,
+            "WorkingDir": "/app",
+            "Entrypoint": null,
+            "Labels": {
+                "com.docker.compose.config-hash": "f95ded7494ca67b62c97ce07dadce54abf3df6b1013cd0a7a72453fea2c53fb8",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:56f8b3e76c6fd93789c6497b081798d5f8b341636467c3bda55b30dbc9a3affd",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "task4",
+                "com.docker.compose.project.config_files": "/home/kailas/docker-exam/task4/compose.yaml",
+                "com.docker.compose.project.working_dir": "/home/kailas/docker-exam/task4",
+                "com.docker.compose.service": "app2",
+                "com.docker.compose.version": "5.7.1"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "",
+            "SandboxKey": "",
+            "Ports": {},
+            "Networks": {
+                "task4_default": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": [
+                        "task4-app2-1",
+                        "app2"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "c534825d95ea0b0b82a253e79f918aeaa23329b46b8a8b2ea3bf14eaa8df621f",
+                    "EndpointID": "",
+                    "Gateway": "",
+                    "IPAddress": "",
+                    "MacAddress": "",
+                    "IPPrefixLen": 0,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "task4-app2-1",
+                        "app2",
+                        "8192de83df45"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:56f8b3e76c6fd93789c6497b081798d5f8b341636467c3bda55b30dbc9a3affd",
+            "size": 1811,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    }
+]

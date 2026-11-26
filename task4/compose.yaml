@@ -1,0 +1,24 @@
+services:
+  app1:
+    image: flask-load:latest
+    ports:
+      - "8000:5000"
+    cpus: 0.5 #Max no. of cores used
+    mem_limit: 200m #m for Mb g for GB
+    pids_limit: 30 #max no. of process a container can start
+  app2:
+    image: flask-load:latest
+    ports:
+      - "8001:5000"
+    cpus: 1 #1 core
+    mem_limit: 10m
+    pids_limit: 50
+  
+  app3:
+    image: flask-load:latest
+    ports:
+      - "8002:5000"
+    cpus: 0.2 
+    mem_limit: 400m
+    pids_limit: 20
+
