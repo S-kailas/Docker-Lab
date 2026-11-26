@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Items Manager</title>
+    <style>
+        body { font-family: sans-serif; max-width: 500px; margin: 40px auto; padding: 0 20px; }
+        form { display: flex; gap: 10px; margin-bottom: 20px; }
+        input { padding: 8px; flex: 1; }
+        button { padding: 8px 16px; cursor: pointer; }
+        ul { list-style: none; padding: 0; }
+        li { padding: 8px; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; }
+    </style>
+</head>
+<body>
+    <h2>Items</h2>
+    
+    <form id="itemForm">
+        <input type="text" id="name" placeholder="Item name" required>
+        <input type="number" id="quantity" placeholder="Qty" required>
+        <button type="submit">Add</button>
+    </form>
+
+    <ul id="itemsList"></ul>
+
+    <script>
+        const form = document.getElementById('itemForm');
+        const list = document.getElementById('itemsList');
+
+        async function loadItems() {
+            const res = await fetch('/items');
+            const items = await res.json();
+            list.innerHTML = items.map(item => 
+                `<li><span>${item.name}</span> <strong>${item.quantity}</strong></li>`
+            ).join('');
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const quantity = document.getElementById('quantity').value;
+
+            const res = await fetch('/items', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, quantity: Number(quantity) })
+            });
+
+            if (res.ok) {
+                form.reset();
+                loadItems();
+            } else {
+                const err = await res.json();
+                alert(err.error || 'Failed to add item');
+            }
+        });
+
+        loadItems();
+    </script>
+</body>
+</html>
