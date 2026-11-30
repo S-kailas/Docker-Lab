@@ -7,7 +7,8 @@ app = Flask(__name__)
 CORS(app)
 
 # Replace user, password, and dbname with your PostgreSQL credentials
-app.config['SQLALCHEMY_DATABASE_URI'] = 'postgresql://postgres:password@localhost:5432/items_db'
+app.config['SQLALCHEMY_DATABASE_URI'] = \
+    'postgresql+psycopg2://user:password1@db:5432/items_db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db = SQLAlchemy(app)
@@ -17,9 +18,9 @@ class Item(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(100), nullable=False)
 
-# Create tables automatically
-with app.app_context():
-    db.create_all()
+# Create tables automatically changed to init_db.py
+#with app.app_context():
+ #   db.create_all()
 
 # GET all items
 @app.route('/items', methods=['GET'])

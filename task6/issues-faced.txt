@@ -1,0 +1,7 @@
+multiple gunicorn workers intialising the same db, shifted the intialisation from app.py to init_db.py (inside backend/)
+and ran 
+        CMD ["sh", "-c", "python init_db.py && gunicorn -w 3 -b 0.0.0.0:5000 app:app"] (inside backend/Dockerfile)
+        init_db.py is intialised first , it is also not under the gunicorn workers
+
+
+wrong network attached for db; frontend-network instead of backend network (in compose.yaml)

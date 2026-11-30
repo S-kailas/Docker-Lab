@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Minimal Item List</title>
+    <style>
+        body { font-family: sans-serif; max-width: 400px; margin: 50px auto; }
+        input, button { padding: 8px; font-size: 16px; }
+        ul { margin-top: 20px; padding-left: 20px; }
+        li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+
+    <h2>Items</h2>
+    <input type="text" id="itemInput" placeholder="Enter item name">
+    <button onclick="addItem()">Add</button>
+
+    <ul id="itemList"></ul>
+
+    <script>
+        const API_URL = 'http://127.0.0.1:5000/items';
+
+        // Fetch and display items on load
+        async function fetchItems() {
+            const response = await fetch(API_URL);
+            const items = await response.json();
+            
+            const list = document.getElementById('itemList');
+            list.innerHTML = '';
+            items.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item.name;
+                list.appendChild(li);
+            });
+        }
+
+        // Send POST request to add item
+        async function addItem() {
+            const input = document.getElementById('itemInput');
+            const name = input.value.trim();
+            if (!name) return;
+
+            await fetch(API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name })
+            });
+
+            input.value = '';
+            fetchItems(); // Refresh list
+        }
+
+        fetchItems();
+    </script>
+</body>
+</html>
